@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halavory Bowl</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+  :root{
+    /* Brand palette */
+    --rb-primary: #12372A;      /* hijau gelap */
+    --rb-primary-2: #436850;    /* olive */
+    --rb-accent: #FBFADA;       /* krem */
+    --rb-bg: #F6F8F5;           /* off-white */
+    --rb-text: #1F2937;         /* abu gelap */
+    --rb-dark: #0B1F17;         /* footer/dark */
+  }
+
+.btn-primary{
+  background-color: #198754; 
+  border-color: #198754;
+}
+
+.btn-primary:hover{
+  background-color: #157347; 
+}
+
+  body{
+    padding-top:72px;
+    background: var(--rb-bg);
+    color: var(--rb-text);
+  }
+
+/* FILTER BUTTON */
+.filter-btn{
+  border-color: var(--rb-primary);
+  color: var(--rb-primary);
+  background-color: #fff;
+}
+
+/* hover */
+.filter-btn:hover{
+  background-color: var(--rb-primary);
+  color: var(--rb-accent);
+  border-color: var(--rb-primary);
+}
+
+/* aktif (yang kepilih)] */
+.filter-btn.active{
+  background-color: var(--rb-primary);
+  color: var(--rb-accent);
+  border-color: var(--rb-primary);
+}
+
+/* hover saat aktif */
+.filter-btn.active:hover{
+  background-color: var(--rb-primary-2);
+  border-color: var(--rb-primary-2);
+}
+
+
+
+  /* HERO */
+  .hero-section{
+    background: linear-gradient(135deg, var(--rb-primary) 0%, var(--rb-primary-2) 100%);
+    color: var(--rb-accent);
+  }
+
+  .hero-badge{
+    display:inline-flex; gap:.5rem; align-items:center;
+    padding:.35rem .75rem; border-radius:999px;
+    background: rgba(251,250,218,.12);
+    border:1px solid rgba(251,250,218,.22);
+    font-size:.9rem;
+    color: var(--rb-accent);
+  }
+
+  /* IMAGES */
+  .best-seller .card-img-top{ height:180px; object-fit:cover; }
+  .menu-item .card-img-top{ height:150px; object-fit:cover; }
+
+  /* BUTTON / FILTER */
+  .filter-btn{
+    border-color: rgba(18,55,42,.25);
+    color: var(--rb-primary);
+    background: #fff;
+  }
+  .filter-btn.active{
+    background-color: var(--rb-primary-2);
+    color: var(--rb-accent);
+    border-color: var(--rb-primary-2);
+  }
+
+  /* TITLES */
+  .section-title{ letter-spacing:.2px; color: var(--rb-primary); }
+
+  /* TESTIMONIAL */
+  .testimonial-card{
+    background:#fff;
+    border:1px solid rgba(18,55,42,.10);
+    border-radius:16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  }
+  .testimonial-card p{ font-style:italic; margin-bottom:.75rem; }
+
+  /* FOOTER */
+  .footer{ background: var(--rb-dark); color: var(--rb-accent); }
+  .footer a{ color: var(--rb-accent); text-decoration:none; }
+  .footer a:hover{ text-decoration:underline; }
+</style>
+
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#beranda">Halavory Bowl</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto me-3">
+          <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+        </ul>
+
+        <!-- tombol pesan umum -> modal -->
+        <button class="btn btn-light fw-bold js-order"
+          data-item="Ricebowl Kita (Pesan Umum)"
+          data-price="0">
+          Pesan Sekarang
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="beranda" class="hero-section py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6 text-center text-lg-start">
+          <div class="hero-badge mb-3">
+            <span>🥗</span><span>• Fresh • Cepat • Enak</span>
+          </div>
+          <h1 class="display-5 fw-bold mb-3">Chicken Rice Bowl & Nasi Kuning</h1>
+          <p class="lead mb-4">Rasa <strong>JUARA</strong>  dengan sentuhan nusantara nikmat dalam setiap kesederhanaan.</p>
+
+          <div class="d-flex gap-2 justify-content-center justify-content-lg-start flex-wrap">
+            <button class="btn btn-light btn-lg fw-bold js-order"
+              data-item="Ricebowl Kita (Pesan dari Hero)"
+              data-price="0">
+              Pesan Sekarang
+            </button>
+            <a class="btn btn-outline-light btn-lg fw-bold" href="#menu">Lihat Menu</a>
+          </div>
+
+          <div class="mt-4 small opacity-75">
+            Jam buka: 06.00–13.00 • Area: Mangkalaya Residence, Kec. Cisaat Kab. Sukabumi
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card shadow-sm border-0">
+            <img src="img/Logoricewbowl.jpeg" alt="Ricebowl Kita" class="w-100" style="object-fit:cover; height:320px;">
+            <div class="card-body">
+              <div class="row text-center g-3">
+                <div class="col-4">
+                  <div class="fw-bold">⭐ 4.8</div>
+                  <div class="text-muted small">Rating</div>
+                </div>
+                <div class="col-4">
+                  <div class="fw-bold">⚡ Cepat</div>
+                  <div class="text-muted small">Dibuat saat order</div>
+                </div>
+                <div class="col-4">
+                  <div class="fw-bold">🥗 Variatif</div>
+                  <div class="text-muted small">Ayam / Nasi </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLER -->
+  <section class="best-seller py-5">
+    <div class="container">
+      <h2 class="text-center section-title mb-4">Best Seller</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h100 text-center">
+            <img src="img/Ricebowl55.jpeg" class="card-img-top" alt="Chicken Fillet">
+            <div class="card-body">
+              <h5 class="card-title mb-1">Chicken Fillet</h5>
+              <p class="mb-3 fw-semibold">Rp 10.000</p>
+              <button class="btn btn-primary w-100 js-order" data-item="Chicken Fillet" data-price="10000">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 text-center">
+            <img src="img/Ricebowl4.jpeg" class="card-img-top" alt="Beef Bulgogi">
+            <div class="card-body">
+              <h5 class="card-title mb-1">Chicken Wings</h5>
+              <p class="mb-3 fw-semibold">Rp 12.000</p>
+              <button class="btn btn-primary w-100 js-order" data-item="Chicken Wings" data-price="12000">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 text-center">
+            <img src="img/Ricebowl33.jpeg" class="card-img-top" alt="Spicy Tofu">
+            <div class="card-body">
+              <h5 class="card-title mb-1">Ricebox Nasi Kuning</h5>
+              <p class="mb-3 fw-semibold">Rp 10.000</p>
+              <button class="btn btn-primary w-100 js-order" data-item="Ricebox Nasi Kuning" data-price="10000">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center section-title mb-4">Menu Kami</h2>
+
+      <!-- Filter -->
+      <div class="text-center mb-4">
+        <button class="btn btn-outline-primary filter-btn active me-1 mb-2" data-category="all">Semua</button>
+        <button class="btn btn-outline-primary filter-btn me-1 mb-2" data-category="ayam">Ayam</button>
+        <button class="btn btn-outline-primary filter-btn me-1 mb-2" data-category="Nasi">Nasi</button>
+        <button class="btn btn-outline-primary filter-btn me-1 mb-2" data-category="Minuman">Minuman</button>
+      </div>
+
+      <div class="row g-4">
+        <!-- AYAM -->
+        <div class="col-md-6 col-lg-3 mb-0 menu-item" data-category="ayam">
+          <div class="card h-100 text-center">
+            <img src="img/FILLET.jpeg" class="card-img-top" alt="Ayam Fillet">
+            <div class="card-body d-flex flex-column">
+              <h6 class="mb-1">Chicken Fillet</h6>
+              <div class="fw-semibold mb-3">Rp 10.000</div>
+              <button class="btn btn-primary mt-auto js-order" data-item="Chicken Fillet" data-price="10000">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-0 menu-item" data-category="ayam">
+          <div class="card h-100 text-center">
+            <img src="img/KATSU.jpeg" class="card-img-top" alt="Chicken Katsu ">
+            <div class="card-body d-flex flex-column">
+              <h6 class="mb-1">Chicken Katsu</h6>
+              <div class="fw-semibold mb-3">Rp 15.000</div>
+              <button class="btn btn-primary mt-auto js-order" data-item="Chicken Katsu" data-price="15000">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-0 menu-item" data-category="ayam">
+          <div class="card h-100 text-center">
+            <img src="img/WINGS.jpeg" class="card-img-top" alt="Chicken Wings">
+            <div class="card-body d-flex flex-column">
+              <h6 class="mb-1">Chicken Wings</h6>
+              <div class="fw-semibold mb-3">Rp 12.000</div>
+              <button class="btn btn-primary mt-auto js-order" data-item="Chicken Wings" data-price="12000">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nasi -->
+        <div class="col-md-6 col-lg-3 mb-0 menu-item" data-category="Nasi">
+          <div class="card h-100 text-center">
+            <img src="img/NASKUN.jpeg" class="card-img-top" alt="Nasi Kuning">
+            <div class="card-body d-flex flex-column">
+              <h6 class="mb-1">Nasi Kuning</h6>
+              <div class="fw-semibold mb-3">Rp 10.000</div>
+              <button class="btn btn-primary mt-auto js-order" data-item="Nasi Kuning" data-price="10000">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- minuman -->
+        <div class="col-md-6 col-lg-3 mb-0 menu-item" data-category="Minuman">
+          <div class="card h-100 text-center">
+            <img src="img/Teh poci.jpeg" class="card-img-top" alt="Teh Poci">
+            <div class="card-body d-flex flex-column">
+              <h6 class="mb-1">Teh Poci</h6>
+              <div class="fw-semibold mb-3">Rp 5.000</div>
+              <button class="btn btn-primary mt-auto js-order" data-item="Teh Poci" data-price="5000">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA PEMESANAN -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center section-title mb-5">Cara Pemesanan</h2>
+      <div class="row g-4">
+        <div class="col-md-4 text-center">
+          <div class="bg-success text-white rounded-circle d-inline-flex justify-content-center align-items-center mb-3"
+               style="width:60px;height:60px;font-size:1.5rem;">1</div>
+          <h6>Pilih Menu</h6>
+          <p class="text-muted mb-0">Pilih menu favorit, atur pedas & topping.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="bg-success text-white rounded-circle d-inline-flex justify-content-center align-items-center mb-3"
+               style="width:60px;height:60px;font-size:1.5rem;">2</div>
+          <h6>Konfirmasi</h6>
+          <p class="text-muted mb-0">Isi jumlah, alamat, dan catatan.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="bg-success text-white rounded-circle d-inline-flex justify-content-center align-items-center mb-3"
+               style="width:60px;height:60px;font-size:1.5rem;">3</div>
+          <h6>Kirim WA</h6>
+          <p class="text-muted mb-0">Klik kirim, detail pesanan langsung masuk WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center section-title mb-5">Testimoni Pelanggan</h2>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card testimonial-card h-100 p-3">
+            <div class="card-body">
+              <p>"Enak banget! Sausnya pas, dan cepat sampai. Wajib repeat!"</p>
+              <div class="d-flex align-items-center gap-3">
+                <img src="img/bung.jpeg" class="rounded-circle" width="55" height="55" alt="Bunga">
+                <div>
+                  <div class="fw-bold">Bunga</div>
+                  <div class="text-muted small">Sukabumi</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card testimonial-card h-100 p-3">
+            <div class="card-body">
+              <p>"Porsinya pas, rasanya konsisten. Cocok buat makan siang kantor."</p>
+              <div class="d-flex align-items-center gap-3">
+                <img src="img/Syah.jpeg" class="rounded-circle" width="55" height="55" alt="Syahla">
+                <div>
+                  <div class="fw-bold">Syahla</div>
+                  <div class="text-muted small">Sukabumi</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG + KENAPA -->
+  <section id="tentang" class="py-5">
+    <div class="container">
+      <h2 class="text-center section-title mb-4">Tentang Kami</h2>
+      <p class="text-center mb-5 px-3">
+        Ricebowl Kita hadir untuk kamu yang butuh makanan cepat, enak, dan tetap fresh.
+        Semua dibuat saat order dengan bahan pilihan dan rasa yang konsisten.
+      </p>
+
+      <h3 class="text-center mb-4">Kenapa Memilih Kami?</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="p-3 border rounded-4 h-100">
+            <h6 class="mb-1">✔️ Bahan Segar</h6>
+            <p class="text-muted mb-0">Bahan pilihan, diproses harian untuk kualitas terbaik.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 border rounded-4 h-100">
+            <h6 class="mb-1">✔️ Dibuat Sesuai Pesanan</h6>
+            <p class="text-muted mb-0">Lebih fresh, lebih hangat, lebih puas.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 border rounded-4 h-100">
+            <h6 class="mb-1">✔️ Banyak Pilihan</h6>
+            <p class="text-muted mb-0">Ayam, Nasi, hingga Minuman.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 border rounded-4 h-100">
+            <h6 class="mb-1">✔️ Pengiriman Cepat</h6>
+            <p class="text-muted mb-0">Siap bantu koordinasi antar sesuai area kamu.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-primary btn-lg fw-bold js-order" data-item="Ricebowl Kita (Tanya Menu/Promo)" data-price="0">
+          Tanya Promo Hari Ini
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center section-title mb-4">Kontak Kami</h2>
+      <p class="text-center mb-4">Isi form ini, nanti akan terbuka WhatsApp dengan format pesan otomatis.</p>
+
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <form id="contactForm">
+            <div class="mb-3">
+              <label for="nama" class="form-label">Nama</label>
+              <input type="text" class="form-control" id="nama" placeholder="Nama Anda" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" placeholder="Alamat Email" required>
+            </div>
+            <div class="mb-3">
+              <label for="pesan" class="form-label">Pesan</label>
+              <textarea class="form-control" id="pesan" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Kirim via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer py-3">
+    <div class="container text-center">
+      <small>
+        © 2026 Ricebowl Kita • <a href="#">Kebijakan Privasi</a> • <a href="https://www.instagram.com/halavory.bowls/">Instagram</a> 
+      </small>
+    </div>
+  </footer>
+
+  <!-- ====KONFIRMASI PESANAN ==== -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Konfirmasi Pesanan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Ringkasan -->
+          <div class="mb-2">
+            <div class="small text-muted">Menu</div>
+            <div class="fw-bold" id="modalItem">-</div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <div class="small text-muted">Harga / Porsi</div>
+              <div class="fw-semibold" id="modalPrice">-</div>
+            </div>
+            <div class="col-6 text-end">
+              <div class="small text-muted">Total</div>
+              <div class="fw-bold fs-5" id="modalTotal">Rp 0</div>
+            </div>
+          </div>
+
+          <!-- Jumlah + Nama -->
+          <div class="row g-2">
+            <div class="col-5">
+              <label class="form-label" for="modalQty">Jumlah</label>
+              <input type="number" class="form-control" id="modalQty" min="1" value="1">
+              <div class="form-text">Minimal 1 porsi</div>
+            </div>
+            <div class="col-7">
+              <label class="form-label" for="modalName">Nama</label>
+              <input type="text" class="form-control" id="modalName" placeholder="Nama Anda (opsional)">
+            </div>
+          </div>
+
+          <!-- Level pedas -->
+          <div class="mt-3">
+            <label class="form-label" for="modalSpicy">Level Pedas</label>
+            <select class="form-select" id="modalSpicy">
+              <option value="0">0 (Tidak pedas)</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5 (Super pedas)</option>
+            </select>
+          </div>
+
+          <!-- Topping -->
+          <div class="mt-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <label class="form-label mb-0">Topping</label>
+              <small class="text-muted">Opsional</small>
+            </div>
+
+            <div class="mt-2">
+              <div class="form-check">
+                <input class="form-check-input topping" type="checkbox" id="topTelur" data-name="Telur" data-price="5000">
+                <label class="form-check-label" for="topTelur">Telur (+ Rp 5.000)</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input topping" type="checkbox" id="topAyam" data-name="Extra Ayam" data-price="10000">
+                <label class="form-check-label" for="topAyam">Extra Ayam (+ Rp 10.000)</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input topping" type="checkbox" id="topSaus" data-name="Extra Saus" data-price="3000">
+                <label class="form-check-label" for="topSaus">Extra Saus (+ Rp 3.000)</label>
+              </div>
+            </div>
+
+            <div class="mt-2 small text-muted" id="toppingSummary">Topping: -</div>
+          </div>
+
+          <!-- Alamat + Catatan -->
+          <div class="mt-3">
+            <label class="form-label" for="modalAddress">Alamat</label>
+            <input type="text" class="form-control" id="modalAddress" placeholder="Alamat lengkap (opsional)">
+          </div>
+
+          <div class="mt-3">
+            <label class="form-label" for="modalNote">Catatan</label>
+            <textarea class="form-control" id="modalNote" rows="3" placeholder="Contoh: tanpa bawang, nasi sedikit, dll (opsional)"></textarea>
+          </div>
+
+          <div class="alert alert-info mt-3 mb-0 small">
+            Klik <b>Kirim ke WhatsApp</b> untuk mengirim detail pesanan otomatis.
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button class="btn btn-primary" id="modalSendBtn">Kirim ke WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- == -->
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ===================== WHATSAPP CONFIG =====================
+    const WA_NUMBER = "08597598559"; 
+
+    function rupiah(n){
+      const num = Number(n || 0);
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function openWhatsApp(text){
+      const msg = encodeURIComponent(text.trim());
+      window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    // ===================== FILTER MENU =====================
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const cat = btn.dataset.category;
+        document.querySelectorAll(".menu-item").forEach(item => {
+          item.style.display = (cat === "all" || item.dataset.category === cat) ? "" : "none";
+        });
+      });
+    });
+
+    // ===================== MODAL ORDER FLOW =====================
+    const orderModalEl = document.getElementById("orderModal");
+    const orderModal = new bootstrap.Modal(orderModalEl);
+
+    const modalItemEl = document.getElementById("modalItem");
+    const modalPriceEl = document.getElementById("modalPrice");
+    const modalTotalEl = document.getElementById("modalTotal");
+    const modalQtyEl = document.getElementById("modalQty");
+    const modalNameEl = document.getElementById("modalName");
+    const modalSpicyEl = document.getElementById("modalSpicy");
+    const modalAddressEl = document.getElementById("modalAddress");
+    const modalNoteEl = document.getElementById("modalNote");
+    const modalSendBtn = document.getElementById("modalSendBtn");
+    const toppingSummaryEl = document.getElementById("toppingSummary");
+
+    const toppingInputs = Array.from(document.querySelectorAll(".topping"));
+
+    let currentItem = "Ricebowl Kita";
+    let basePrice = 0;
+
+    function getSelectedToppings(){
+      return toppingInputs
+        .filter(i => i.checked)
+        .map(i => ({ name: i.dataset.name, price: Number(i.dataset.price || 0) }));
+    }
+
+    function calcTotal(){
+      const qty = Math.max(1, parseInt(modalQtyEl.value || "1", 10));
+      const toppings = getSelectedToppings();
+      const toppingSum = toppings.reduce((a, t) => a + t.price, 0);
+      const total = (basePrice * qty) + toppingSum;
+      return { qty, toppings, toppingSum, total };
+    }
+
+    function renderTotal(){
+      const { toppings, total } = calcTotal();
+      modalTotalEl.textContent = rupiah(total);
+
+      if(!toppings.length){
+        toppingSummaryEl.textContent = "Topping: -";
+      } else {
+        const list = toppings.map(t => `${t.name} (+${rupiah(t.price)})`).join(", ");
+        toppingSummaryEl.textContent = "Topping: " + list;
+      }
+    }
+
+    // semua tombol "Pesan" buka modal
+    document.querySelectorAll(".js-order").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentItem = btn.dataset.item || "Ricebowl Kita";
+        basePrice = Number(btn.dataset.price || 0);
+
+        modalItemEl.textContent = currentItem;
+        modalPriceEl.textContent = basePrice ? rupiah(basePrice) : "Tanya admin";
+
+        // reset modal
+        modalQtyEl.value = 1;
+        modalSpicyEl.value = "3";
+        modalNoteEl.value = "";
+        modalAddressEl.value = "";
+        toppingInputs.forEach(i => i.checked = false);
+
+        renderTotal();
+        orderModal.show();
+      });
+    });
+
+    // update total saat qty/topping berubah
+    ["input", "change"].forEach(evt => {
+      modalQtyEl.addEventListener(evt, renderTotal);
+      modalSpicyEl.addEventListener(evt, renderTotal);
+      toppingInputs.forEach(i => i.addEventListener(evt, renderTotal));
+    });
+
+    // kirim WA dari modal
+    modalSendBtn.addEventListener("click", () => {
+      const { qty, toppings, total } = calcTotal();
+      const nama = (modalNameEl.value || "").trim();
+      const alamat = (modalAddressEl.value || "").trim();
+      const note = (modalNoteEl.value || "").trim();
+      const pedas = modalSpicyEl.value;
+
+      const toppingText = toppings.length
+        ? toppings.map(t => `- ${t.name} (+${rupiah(t.price)})`).join("\n")
+        : "-";
+
+      const lines = [
+        "Halo Ricebowl Kita!",
+        basePrice ? `Saya mau pesan: ${currentItem} (${rupiah(basePrice)})` : `Saya mau pesan: ${currentItem}`,
+        `Jumlah: ${qty}`,
+        `Level pedas: ${pedas}`,
+        `Topping:\n${toppingText}`,
+        `Total: ${rupiah(total)}`
+      ];
+
+      if(nama) lines.push(`Nama: ${nama}`);
+      if(alamat) lines.push(`Alamat: ${alamat}`);
+      if(note) lines.push(`Catatan: ${note}`);
+
+      openWhatsApp(lines.join("\n"));
+      orderModal.hide();
+    });
+
+    // ===================== CONTACT FORM -> WA =====================
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const pesan = document.getElementById("pesan").value.trim();
+
+      openWhatsApp(`Halo Ricebowl Kita!\nNama: ${nama}\nEmail: ${email}\nPesan: ${pesan}`);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
